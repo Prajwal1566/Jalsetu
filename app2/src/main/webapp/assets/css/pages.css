@@ -1,0 +1,25 @@
+/* Water Services + My Complaints (loaded after dashboard.css) */
+.inline { display: flex; gap: 12px; align-items: end; margin-bottom: 10px; }
+.inline label { display: flex; flex-direction: column; gap: 6px; font-size: 15px; font-weight: 600; color: var(--ink); flex: 1; }
+
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { padding: 8px 16px; border-radius: 999px; background: var(--paper); color: var(--link); font-weight: 500; font-size: 15px; border: 1px solid var(--line); transition: border-color .15s, background .15s, color .15s; }
+.chip:hover { border-color: var(--blue-hover); color: var(--blue-hover); }
+.chip.on { background: var(--action-tint); border-color: var(--blue); }
+
+.stepper { display: flex; gap: 8px; margin: 6px 0 22px; padding: 0; flex-wrap: wrap; }
+.stepper li { --step-color: var(--muted); flex: 1; min-width: 110px; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: var(--r); background: var(--paper-hover); color: var(--step-color); font-weight: 500; border: 1px solid var(--line); }
+.stepper li span { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--step-color); color: var(--panel-bg); font-size: 14px; flex: none; }
+.stepper li.done { --step-color: var(--success); background: var(--success-bg); }
+.stepper li.now { --step-color: var(--info); background: var(--info-bg); }
+.stepper li.now:first-child { --step-color: var(--warning); background: var(--warning-bg); }
+.stepper li.bad { --step-color: var(--danger); background: var(--danger-bg); }
+
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.facts dt { font-size: 14px; color: var(--muted); }
+.facts dd { font-weight: 600; color: var(--ink); }
+.sub { font-size: 17px; color: var(--ink); margin: 16px 0 6px; }
+.text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
+.remark { background: var(--input-bg); border-left: 4px solid var(--info); padding: 12px 16px; border-radius: 0 var(--r) var(--r) 0; }
+
+@media (max-width: 560px) { .facts { grid-template-columns: 1fr; } .inline { flex-direction: column; align-items: stretch; } }

@@ -1,0 +1,9 @@
+target/
+*.war
+*.class
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example
+/run-app2.local.bat

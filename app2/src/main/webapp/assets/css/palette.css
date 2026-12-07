@@ -1,0 +1,28 @@
+/* Colors shared by the authentication, resident and admin pages. */
+:root {
+    --coral: #ef5d30;
+    --text: #142136;
+    --muted: #51637a;
+    --line: #dbe4ef;
+    --page-bg: #f3f6fb;
+    --panel-bg: #fff;
+    --input-bg: #f4f7fc;
+    --btn-ghost-bg: #fff;
+    --success: #216b43;
+    --warning: #a34514;
+    --shadow: rgba(10, 25, 55, .13);
+}
+[data-theme="dark"] {
+    color-scheme: dark;
+    --coral: #ff805a;
+    --text: #ecf3fc;
+    --muted: #aabace;
+    --line: #30435d;
+    --page-bg: #0a1220;
+    --panel-bg: #101c2e;
+    --input-bg: #152439;
+    --btn-ghost-bg: #17263b;
+    --success: #86dfb0;
+    --warning: #ffbd8b;
+    --shadow: rgba(0, 0, 0, .35);
+}

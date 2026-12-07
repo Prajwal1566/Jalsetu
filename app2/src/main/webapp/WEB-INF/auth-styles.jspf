@@ -1,0 +1,4 @@
+<%-- The revision on each URL is the first 12 characters of the stylesheet's SHA-256. --%>
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/palette.css?v=3d402208a20c">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/auth.css?v=390aec4ebccc">
+<link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/ui.css?v=97b2db662b4b">

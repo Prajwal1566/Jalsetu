@@ -1,0 +1,8 @@
+# build output and editor files
+target/
+.vscode/
+.idea/
+*.war
+*.class
+# local secrets
+.env
