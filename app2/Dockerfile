@@ -12,6 +12,8 @@ RUN rm -rf /usr/local/tomcat/webapps/*
 
 COPY --from=build /app/target/*.war /usr/local/tomcat/webapps/jalsetu2.war
 
+RUN sed -i 's/port="8005"/port="-1"/g' /usr/local/tomcat/conf/server.xml
+
 EXPOSE 8080
 
 CMD ["catalina.sh", "run"]
