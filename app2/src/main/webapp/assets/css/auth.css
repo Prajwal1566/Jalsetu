@@ -41,23 +41,9 @@ body.auth {
     color: #f0f8ff;
 }
 .visual-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.brand-small {
-    display: inline-flex;
-    align-items: center;
-    gap: 11px;
-    font-size: 21px;
-    font-weight: 750;
-    letter-spacing: -.035em;
-}
-.brand-small::before {
-    content: "";
-    width: 13px;
-    height: 13px;
-    border-radius: 70% 0 70% 70%;
-    transform: rotate(-45deg);
-    background: linear-gradient(145deg, #38bdf8, #c3f6ff);
-}
-.visual-top a {
+.visual-top .auth-home { display: block; flex: 0 1 auto; min-width: 0; }
+.visual-top .theme-btn { margin-left: auto; }
+.visual-top a:not(.auth-home) {
     padding: 6px 16px;
     border: 1px solid transparent;
     border-radius: 100px;
@@ -68,7 +54,7 @@ body.auth {
     text-decoration: none;
     transition: background .18s, border-color .18s;
 }
-.visual-top a:hover { background: var(--blue-hover); }
+.visual-top a:not(.auth-home):hover { background: var(--blue-hover); }
 .auth-visual :is(a, button):focus-visible { outline-color: #a0c3ff; }
 .visual-art { position: relative; isolation: isolate; flex: 1; min-height: 275px; }
 .visual-art canvas, .water-fallback, .water-interaction {

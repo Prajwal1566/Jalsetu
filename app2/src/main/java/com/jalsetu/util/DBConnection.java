@@ -34,10 +34,12 @@ public class DBConnection {
                     c.setUsername(USER);
                     c.setPassword(PASSWORD);
                     c.setPoolName("JalSetu2Pool");
-                    c.setMaximumPoolSize(10);
-                    c.setMinimumIdle(2);
-                    c.setConnectionTimeout(5000);
+                    c.setMaximumPoolSize(2);
+                    c.setMinimumIdle(0);
+                    c.setConnectionTimeout( 10000);
+                    c.setIdleTimeout(60000);
                     pool = new HikariDataSource(c);
+
                 }
             }
         }

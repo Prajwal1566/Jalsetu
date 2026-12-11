@@ -1,5 +1,34 @@
-// JalSetu UI enhancements: password eye, theme toggle, stat count-up, interactive admin donut chart.
+// JalSetu UI enhancements: password eye, stat count-up, interactive admin donut chart.
 (function () {
+    // Native disclosure handles touch and keyboard. Keep desktop hover available.
+    const services = document.querySelector('details.has-sub');
+    if (services) {
+        let hoverOnly = false;
+        services.addEventListener('pointerenter', event => {
+            if (event.pointerType === 'mouse' && !services.open && matchMedia('(min-width: 1025px)').matches) {
+                hoverOnly = true;
+                services.open = true;
+            }
+        });
+        services.querySelector('summary').addEventListener('click', event => {
+            if (hoverOnly && event.detail > 0) event.preventDefault();
+            hoverOnly = false;
+        });
+        services.addEventListener('pointerleave', () => {
+            if (hoverOnly && !services.contains(document.activeElement)) services.open = false;
+            hoverOnly = false;
+        });
+        document.addEventListener('click', event => {
+            if (!services.contains(event.target)) services.open = false;
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && services.open) {
+                services.open = false;
+                if (services.contains(document.activeElement)) services.querySelector('summary').focus();
+            }
+        });
+    }
+
     // 1. Show / hide password toggle
     var EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>';
     var EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.9 17.9A10.9 10.9 0 0 1 12 20C5 20 1 12 1 12a18.5 18.5 0 0 1 5.1-5.9M9.9 4.2A9.1 9.1 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.2 3.2M1 1l22 22"/></svg>';
@@ -23,18 +52,7 @@
         });
     });
 
-    // 2. Dark / Light theme toggle
-    var themeBtn = document.getElementById('theme-toggle');
-    if (themeBtn) {
-        themeBtn.addEventListener('click', function () {
-            var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-            var next = cur === 'dark' ? 'light' : 'dark';
-            document.documentElement.setAttribute('data-theme', next);
-            localStorage.setItem('jalsetu_theme', next);
-        });
-    }
-
-    // 3. Subtle stat number count-up (respects reduced motion)
+    // 2. Subtle stat number count-up (respects reduced motion)
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!reduceMotion) {
         document.querySelectorAll('.stat strong').forEach(function (el) {
@@ -53,7 +71,7 @@
         });
     }
 
-    // 4. Interactive SVG Donut Chart on Admin Dashboard
+    // 3. Interactive SVG Donut Chart on Admin Dashboard
     var chartHost = document.getElementById('cat-donut-chart');
     if (chartHost) {
         var rows = Array.prototype.slice.call(chartHost.querySelectorAll('[data-label]'));

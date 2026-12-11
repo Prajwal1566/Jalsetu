@@ -19,16 +19,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,600;12..96,800&family=Hind:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,600;12..96,800&family=Hind:wght@400;500;600&display=swap"></noscript>
-    <link rel="stylesheet" href="${ctx}/assets/css/style.css">
-    <link rel="stylesheet" href="${ctx}/assets/css/ui.css">
-    <script>
-        (function () {
-            var t = localStorage.getItem('jalsetu_theme');
-            if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-            document.documentElement.setAttribute('data-theme', t);
-        })();
-    </script>
-    <script src="${ctx}/assets/js/app.js" defer></script>
+    <link rel="stylesheet" href="${ctx}/assets/css/style.css?v=dc634c24af69">
+    <link rel="stylesheet" href="${ctx}/assets/css/ui.css?v=e39137da5a5d">
+    <script src="${pageContext.request.contextPath}/assets/js/appearance.js?v=635cc03bce6e"></script>
+    <script src="${ctx}/assets/js/app.js?v=f9eb880268e3" defer></script>
     <% String css = request.getParameter("css"); if (css != null && css.matches("[a-z-]+")) { %>
     <link rel="stylesheet" href="${ctx}/assets/css/palette.css">
     <link rel="stylesheet" href="${ctx}/assets/css/<%= css %>.css">
@@ -50,21 +44,14 @@
         <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10v-6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></g></symbol>
         <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
         <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-        <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></g></symbol>
-        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     </defs>
 </svg>
 
 <nav class="nav">
     <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Toggle menu" aria-controls="main-navigation">
     <a class="brand" href="${ctx}/<%= loggedIn ? (isAdmin ? "admin/dashboard" : "dashboard") : "index.jsp" %>" aria-label="JalSetu home">
-        <% if (application.getResource("/assets/images/logo.png") != null) { %>
-        <img class="brand-logo" src="${ctx}/assets/images/logo.png" alt="">
-        <% } else { %><svg class="brand-logo" aria-hidden="true"><use href="#i-drop"/></svg><% } %>
-        <span class="brand-text">
-            <strong>Jal<span>Setu</span></strong>
-            <small>Connect &bull; Report &bull; Resolve</small>
-        </span>
+        <img class="brand-logo" src="${ctx}/assets/images/logo.png" width="720" height="227" alt="JalSetu">
+        <small>Connect &bull; Report &bull; Resolve</small>
     </a>
     <label class="burger" for="menu-toggle" aria-label="Open menu"><span></span><span></span><span></span></label>
     <ul class="nav-links" id="main-navigation">
@@ -74,12 +61,14 @@
 <% } else { %>
         <li><a class="<%= ("home".equals(active) || "dashboard".equals(active)) ? "active" : "" %>" href="${ctx}/<%= loggedIn ? "dashboard" : "index.jsp" %>"><svg class="ic"><use href="#i-home"/></svg>Home</a></li>
         <li><a class="<%= "about".equals(active) ? "active" : "" %>" href="${ctx}/about.jsp"><svg class="ic"><use href="#i-info"/></svg>About</a></li>
-        <li class="has-sub">
-            <span class="nav-parent <%= svcActive ? "active" : "" %>" tabindex="0"><svg class="ic"><use href="#i-gear"/></svg>Services<svg class="ic sm"><use href="#i-chev"/></svg></span>
+        <li>
+            <details class="has-sub">
+            <summary class="nav-parent <%= svcActive ? "active" : "" %>"><svg class="ic"><use href="#i-gear"/></svg>Services<svg class="ic sm"><use href="#i-chev"/></svg></summary>
             <ul class="sub-menu">
                 <li><a href="${ctx}/services"><svg class="ic"><use href="#i-horn"/></svg>Report Issue</a></li>
                 <li><a href="${ctx}/schedule"><svg class="ic"><use href="#i-cal"/></svg>Water Schedule</a></li>
             </ul>
+            </details>
         </li>
         <li><a class="<%= "complaints".equals(active) ? "active" : "" %>" href="${ctx}/complaints"><svg class="ic"><use href="#i-search"/></svg><%= loggedIn ? "My Complaints" : "Track Complaint" %></a></li>
 <%   if (!loggedIn) { %>
@@ -90,10 +79,7 @@
 <% } %>
     </ul>
     <div class="nav-actions">
-        <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
-            <svg class="ic sun"><use href="#i-sun"/></svg>
-            <svg class="ic moon"><use href="#i-moon"/></svg>
-        </button>
+        <%@ include file="/WEB-INF/theme-toggle.jspf" %>
         <% if (!loggedIn) { %>
         <a class="btn btn-primary" href="${ctx}/register.jsp"><svg class="ic"><use href="#i-userplus"/></svg>Register</a>
         <% } else { %>

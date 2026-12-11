@@ -6,14 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Forgot password | JalSetu</title>
     <%@ include file="/WEB-INF/auth-styles.jspf" %>
-    <script>
-        (function () {
-            var t = localStorage.getItem('jalsetu_theme');
-            if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-            document.documentElement.setAttribute('data-theme', t);
-        })();
-    </script>
-    <script src="${pageContext.request.contextPath}/assets/js/app.js" defer></script>
+    <script src="${pageContext.request.contextPath}/assets/js/appearance.js?v=635cc03bce6e"></script>
+    <script src="${pageContext.request.contextPath}/assets/js/app.js?v=f9eb880268e3" defer></script>
     <script src="${pageContext.request.contextPath}/assets/js/vendor/three.min.js" defer></script>
     <script src="${pageContext.request.contextPath}/assets/js/auth3d.js" defer></script>
 </head>
@@ -22,7 +16,10 @@
 
     <section class="auth-visual">
         <div class="visual-top">
-            <span class="brand-small">JalSetu</span>
+            <a class="auth-home" href="${pageContext.request.contextPath}/" aria-label="JalSetu home">
+                <img class="brand-logo" src="${pageContext.request.contextPath}/assets/images/logo.png" width="720" height="227" alt="JalSetu">
+            </a>
+            <%@ include file="/WEB-INF/theme-toggle.jspf" %>
             <a href="${pageContext.request.contextPath}/login.jsp">Login</a>
         </div>
         <div class="visual-art" id="scene3d" data-scene="forgot">

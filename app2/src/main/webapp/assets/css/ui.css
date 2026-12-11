@@ -51,3 +51,38 @@ html:has(body.auth), body.auth { background: var(--page-bg); overflow-x: hidden;
 .g-wrap { display: flex; justify-content: center; min-height: 44px; margin-bottom: 12px; }
 #g-note { margin-top: 10px; }
 .reset-note { margin: 0 0 20px; line-height: 1.7; color: var(--muted, #3a4a5e); font-size: 15px; }
+
+.brand-logo { display: block; width: clamp(102px, 10vw, 152px); max-width: 100%; height: auto; }
+.auth-home .brand-logo { filter: brightness(0) saturate(100%) invert(82%) sepia(45%) saturate(675%) hue-rotate(138deg); }
+[data-theme="dark"] .brand-logo { filter: brightness(0) saturate(100%) invert(96%) sepia(10%) saturate(930%) hue-rotate(147deg); }
+:root { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+.theme-btn { width: 40px; height: 40px; flex: none; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; color: var(--link); background: var(--paper, var(--panel-bg)); cursor: pointer; }
+.theme-btn:hover { border-color: currentColor; }
+.theme-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.theme-btn[hidden], .theme-btn .sun, [data-theme="dark"] .theme-btn .moon { display: none; }
+[data-theme="dark"] .theme-btn .sun { display: block; }
+.theme-btn svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .theme-reveal *, .theme-reveal *::before, .theme-reveal *::after { transition-duration: 0s !important; }
+    .theme-reveal::view-transition { pointer-events: none; }
+    .theme-reveal .auth-container { view-transition-name: none; }
+    .theme-reveal::view-transition-old(root),
+    .theme-reveal::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+    .theme-reveal::view-transition-new(root) { animation: theme-open .45s ease-out both; }
+    @keyframes theme-open {
+        from { clip-path: circle(0 at var(--reveal-origin)); }
+        to { clip-path: circle(var(--reveal-radius) at var(--reveal-origin)); }
+    }
+    .cards > .card, .panels > .panel, .stats > .stat {
+        animation: module-enter .32s ease-out backwards;
+    }
+    :is(.cards, .panels, .stats) > :nth-child(2) { animation-delay: 45ms; }
+    :is(.cards, .stats) > :nth-child(3) { animation-delay: 90ms; }
+    :is(.cards, .stats) > :nth-child(n+4) { animation-delay: 135ms; }
+    @keyframes module-enter {
+        from { opacity: 0; transform: translateY(9px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+}
