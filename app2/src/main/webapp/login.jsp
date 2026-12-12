@@ -13,7 +13,7 @@
     <title>Login | JalSetu</title>
     <%@ include file="/WEB-INF/auth-styles.jspf" %>
     <script src="${pageContext.request.contextPath}/assets/js/appearance.js?v=635cc03bce6e"></script>
-    <script src="${pageContext.request.contextPath}/assets/js/app.js?v=f9eb880268e3" defer></script>
+    <script src="${pageContext.request.contextPath}/assets/js/app.js?v=ef21c965a807" defer></script>
     <script src="${pageContext.request.contextPath}/assets/js/vendor/three.min.js" defer></script>
     <script src="${pageContext.request.contextPath}/assets/js/auth3d.js" defer></script>
     <% if (googleOn) { %><script src="https://accounts.google.com/gsi/client" async></script><% } %>

@@ -19,10 +19,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,600;12..96,800&family=Hind:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,600;12..96,800&family=Hind:wght@400;500;600&display=swap"></noscript>
-    <link rel="stylesheet" href="${ctx}/assets/css/style.css?v=dc634c24af69">
+    <link rel="stylesheet" href="${ctx}/assets/css/style.css?v=ac82aeb05f45">
     <link rel="stylesheet" href="${ctx}/assets/css/ui.css?v=e39137da5a5d">
     <script src="${pageContext.request.contextPath}/assets/js/appearance.js?v=635cc03bce6e"></script>
-    <script src="${ctx}/assets/js/app.js?v=f9eb880268e3" defer></script>
+    <script src="${ctx}/assets/js/app.js?v=ef21c965a807" defer></script>
     <% String css = request.getParameter("css"); if (css != null && css.matches("[a-z-]+")) { %>
     <link rel="stylesheet" href="${ctx}/assets/css/palette.css">
     <link rel="stylesheet" href="${ctx}/assets/css/<%= css %>.css">

@@ -23,8 +23,23 @@
         });
         document.addEventListener('keydown', event => {
             if (event.key === 'Escape' && services.open) {
+                event.preventDefault();
                 services.open = false;
                 if (services.contains(document.activeElement)) services.querySelector('summary').focus();
+            }
+        });
+    }
+
+    const menuToggle = document.getElementById('menu-toggle');
+    if (menuToggle) {
+        const nav = menuToggle.closest('nav');
+        document.addEventListener('click', event => {
+            if (!nav.contains(event.target)) menuToggle.checked = false;
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && !event.defaultPrevented && menuToggle.checked) {
+                menuToggle.checked = false;
+                menuToggle.focus();
             }
         });
     }
