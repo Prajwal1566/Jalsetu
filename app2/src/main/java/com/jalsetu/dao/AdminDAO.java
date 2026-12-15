@@ -32,11 +32,27 @@ public class AdminDAO {
         }
     }
 
+    private String formatDate(String column, boolean withTime) {
+        if (DBConnection.usesPostgres()) {
+            String pattern = withTime ? "DD Mon YYYY, HH12:MI AM" : "DD Mon YYYY";
+            return "TO_CHAR(" + column + ", '" + pattern + "')";
+        }
+        String pattern = withTime ? "%d %b %Y, %h:%i %p" : "%d %b %Y";
+        return "DATE_FORMAT(" + column + ", '" + pattern + "')";
+    }
+
+    private String formatTime(String column) {
+        return DBConnection.usesPostgres()
+                ? "TO_CHAR(CAST(" + column + " AS INTERVAL), 'HH24:MI')"
+                : "TIME_FORMAT(" + column + ", '%H:%i')";
+    }
+
     /** {residents, total, pending, inProgress, resolved, rejected} */
     public int[] overview() throws Exception {
         String[] r = rows("SELECT (SELECT COUNT(*) FROM users WHERE role = 'RESIDENT'), COUNT(*), "
-                + "COALESCE(SUM(status = 'PENDING'), 0), COALESCE(SUM(status = 'IN_PROGRESS'), 0), "
-                + "COALESCE(SUM(status = 'RESOLVED'), 0), COALESCE(SUM(status = 'REJECTED'), 0) FROM complaints").get(0);
+                + "COUNT(CASE WHEN status = 'PENDING' THEN 1 END), COUNT(CASE WHEN status = 'IN_PROGRESS' THEN 1 END), "
+                + "COUNT(CASE WHEN status = 'RESOLVED' THEN 1 END), COUNT(CASE WHEN status = 'REJECTED' THEN 1 END) "
+                + "FROM complaints").get(0);
         int[] out = new int[r.length];
         for (int i = 0; i < r.length; i++) out[i] = (int) Double.parseDouble(r[i]);
         return out;
@@ -56,7 +72,7 @@ public class AdminDAO {
     /** {id, resident, ward, category, status, date} */
     public List<String[]> complaints(String status, Integer ward, int limit) throws Exception {
         StringBuilder sql = new StringBuilder("SELECT c.id, u.full_name, a.name, c.category, c.status, "
-                + "DATE_FORMAT(c.created_at, '%d %b %Y') FROM complaints c "
+                + formatDate("c.created_at", false) + " FROM complaints c "
                 + "JOIN users u ON u.id = c.user_id JOIN areas a ON a.id = c.area_id WHERE 1 = 1");
         List<Object> p = new ArrayList<>();
         if (status != null) { sql.append(" AND c.status = ?"); p.add(status); }
@@ -68,8 +84,8 @@ public class AdminDAO {
     /** {id, resident, phone, ward, category, description, status, remarks, created, updated} or null */
     public String[] complaint(int id) throws Exception {
         List<String[]> r = rows("SELECT c.id, u.full_name, COALESCE(u.phone, ''), a.name, c.category, c.description, c.status, "
-                + "COALESCE(c.admin_remarks, ''), DATE_FORMAT(c.created_at, '%d %b %Y, %h:%i %p'), "
-                + "DATE_FORMAT(c.updated_at, '%d %b %Y, %h:%i %p') FROM complaints c "
+                + "COALESCE(c.admin_remarks, ''), " + formatDate("c.created_at", true) + ", "
+                + formatDate("c.updated_at", true) + " FROM complaints c "
                 + "JOIN users u ON u.id = c.user_id JOIN areas a ON a.id = c.area_id WHERE c.id = ?", id);
         return r.isEmpty() ? null : r.get(0);
     }
@@ -85,13 +101,15 @@ public class AdminDAO {
 
     /** {id, ward, day, "06:00 - 08:00", notes} */
     public List<String[]> schedules() throws Exception {
-        return rows("SELECT s.id, a.name, s.day_of_week, CONCAT(TIME_FORMAT(s.start_time, '%H:%i'), ' - ', TIME_FORMAT(s.end_time, '%H:%i')), "
+        return rows("SELECT s.id, a.name, s.day_of_week, CONCAT(" + formatTime("s.start_time") + ", ' - ', "
+                + formatTime("s.end_time") + "), "
                 + "COALESCE(s.notes, '') FROM supply_schedules s JOIN areas a ON a.id = s.area_id "
-                + "ORDER BY a.name, FIELD(s.day_of_week, 'MON','TUE','WED','THU','FRI','SAT','SUN'), s.start_time");
+                + "ORDER BY a.name, " + DashboardDAO.WEEKDAY_ORDER + ", s.start_time");
     }
 
     public void addSchedule(int areaId, String day, String start, String end, String notes) throws Exception {
-        update("INSERT INTO supply_schedules (area_id, day_of_week, start_time, end_time, notes) VALUES (?, ?, ?, ?, ?)",
+        update("INSERT INTO supply_schedules (area_id, day_of_week, start_time, end_time, notes) "
+                        + "VALUES (?, ?, CAST(? AS TIME), CAST(? AS TIME), ?)",
                 areaId, day, start, end, notes);
     }
 
@@ -116,8 +134,9 @@ public class AdminDAO {
     /** {id, name, email, phone, role, ward, active YES/NO, joined, reset request time} */
     public List<String[]> users() throws Exception {
         return rows("SELECT u.id, u.full_name, u.email, COALESCE(u.phone, ''), u.role, COALESCE(a.name, '-'), "
-                + "IF(u.active = 1, 'YES', 'NO'), DATE_FORMAT(u.created_at, '%d %b %Y'), u.reset_requested_at FROM users u "
-                + "LEFT JOIN areas a ON a.id = u.area_id ORDER BY u.reset_requested_at DESC, u.id DESC");
+                + "CASE WHEN u.active = 1 THEN 'YES' ELSE 'NO' END, " + formatDate("u.created_at", false)
+                + ", u.reset_requested_at FROM users u LEFT JOIN areas a ON a.id = u.area_id "
+                + "ORDER BY u.reset_requested_at IS NULL, u.reset_requested_at DESC, u.id DESC");
     }
 
     /** Admin accounts cannot be switched off from here. */

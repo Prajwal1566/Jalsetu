@@ -4,9 +4,14 @@ import jakarta.servlet.ServletContextEvent;
 import jakarta.servlet.ServletContextListener;
 import jakarta.servlet.annotation.WebListener;
 
-/** Closes the connection pool when Tomcat stops or the app is redeployed. */
+/** Prepares Postgres at deployment and closes the pool when the application stops. */
 @WebListener
-public class DBShutdownListener implements ServletContextListener {
+public class DBLifecycleListener implements ServletContextListener {
+    @Override
+    public void contextInitialized(ServletContextEvent e) {
+        DBConnection.initialize();
+    }
+
     @Override
     public void contextDestroyed(ServletContextEvent e) {
         DBConnection.shutdown();

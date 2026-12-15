@@ -1,5 +1,25 @@
 # How to Run JalSetu 2
 
+## Deploy with PostgreSQL on Render
+
+**Existing Render web service**
+
+1. In the Render dashboard, create a PostgreSQL database in the same workspace and region as the web service. Copy its **Internal Database URL** from **Connect**.
+2. Set **Environment → DATABASE_URL** on the web service to the copied URL. Deploy this version of the app using the Dockerfile in `app2`. Tomcat listens on port `8080`, and the app and health check are at `/jalsetu2/`.
+
+**New Render web service**
+
+1. Make the repository with `render.yaml` available to Render, then choose **New → Blueprint** and select the repository.
+2. Apply the Blueprint. It creates the Docker web service and a private PostgreSQL database in Singapore, then sets `DATABASE_URL` automatically. The Blueprint uses free plans. Render's free PostgreSQL databases expire after 30 days. For long-term storage, set a paid `plan` under `databases` before applying the Blueprint. [Render free plan details](https://render.com/docs/free#30-day-limit) · [Blueprint plan options](https://render.com/docs/blueprint-spec#databases)
+
+On first startup, JalSetu creates the tables and five default wards in the new PostgreSQL database. Existing MySQL records require a separate migration before switching a live service. With `DATABASE_URL` unset, the local MySQL instructions below apply.
+
+To set up the first administrator, register on the site and run the following in PostgreSQL with the account's email address. To connect from your computer, temporarily allow your public IP in the database's inbound IP rules and use the **External Database URL**. Remove the temporary rule when finished. Log out and back in to see the admin dashboard. [Render external database access](https://render.com/docs/postgresql-creating-connecting#restricting-external-access)
+
+```sql
+UPDATE users SET role = 'ADMIN' WHERE email = 'you@example.com';
+```
+
 ## 1. Prerequisites
 - **Java 21** (`java` / `javac` installed)
 - **MySQL 8** running (`MySQL` Windows service)

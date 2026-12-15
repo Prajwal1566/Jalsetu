@@ -9,6 +9,9 @@ import java.util.*;
 
 public class DashboardDAO {
 
+    static final String WEEKDAY_ORDER = "CASE day_of_week WHEN 'MON' THEN 1 WHEN 'TUE' THEN 2 "
+            + "WHEN 'WED' THEN 3 WHEN 'THU' THEN 4 WHEN 'FRI' THEN 5 WHEN 'SAT' THEN 6 WHEN 'SUN' THEN 7 ELSE 0 END";
+
     /** Returns {pending, inProgress, resolved} complaint counts for one user. */
     public int[] counts(int userId) throws Exception {
         int[] r = new int[3];
@@ -53,7 +56,7 @@ public class DashboardDAO {
         List<String[]> list = new ArrayList<>();
         if (areaId == null) return list;
         String sql = "SELECT day_of_week, start_time, end_time, notes FROM supply_schedules WHERE area_id = ? "
-                   + "ORDER BY FIELD(day_of_week,'MON','TUE','WED','THU','FRI','SAT','SUN'), start_time";
+                   + "ORDER BY " + WEEKDAY_ORDER + ", start_time";
         try (Connection c = DBConnection.getConnection(); PreparedStatement ps = c.prepareStatement(sql)) {
             ps.setInt(1, areaId);
             try (ResultSet rs = ps.executeQuery()) {
