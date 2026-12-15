@@ -13,7 +13,7 @@
     <jsp:param name="title" value="Home"/><jsp:param name="active" value="admin"/><jsp:param name="css" value="dashboard"/>
 </jsp:include>
 <link rel="stylesheet" href="${ctx}/assets/css/pages.css">
-<link rel="stylesheet" href="${ctx}/assets/css/admin.css">
+<link rel="stylesheet" href="${ctx}/assets/css/admin.css?v=78ee4f4ebc89">
 <main class="dash">
 <jsp:include page="/includes/admin-tabs.jsp"><jsp:param name="tab" value="dashboard"/></jsp:include>
     <section class="welcome">

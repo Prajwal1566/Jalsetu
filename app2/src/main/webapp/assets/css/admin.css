@@ -17,7 +17,7 @@
 .chart-wrap { --chart-gold: #976d2a; display: grid; grid-template-columns: 170px 1fr; gap: 20px; align-items: center; margin-top: 8px; }
 [data-theme="dark"] .chart-wrap { --chart-gold: #dfc182; }
 .chart-svg { width: 164px; height: 164px; overflow: visible; justify-self: center; }
-.chart-slice { fill: none; stroke-width: 22; cursor: pointer; transition: stroke-width .18s ease, opacity .18s ease; transform-origin: center; }
+.chart-slice { fill: none; stroke-width: 22; cursor: pointer; transition: stroke-width .18s ease, opacity .18s ease; }
 .chart-slice:hover, .chart-slice.active { stroke-width: 26; }
 .chart-center-num { font-family: var(--head); font-size: 26px; font-weight: 800; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
 .chart-center-lbl { font-size: 11px; fill: var(--muted); text-anchor: middle; text-transform: uppercase; letter-spacing: .6px; }
